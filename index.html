@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>POPULAR PHYSICS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ===== GLOBAL ===== */
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding:40px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.header h1{
+    font-size:48px;
+    margin:0;
+    color:#FFD700;
+    letter-spacing:2px;
+}
+
+.header p{
+    font-size:18px;
+    color:#ddd;
+    margin-top:15px;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    text-align:center;
+    padding:15px;
+    background:rgba(0,0,0,0.4);
+}
+
+.navbar a{
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    margin:0 20px;
+    padding:8px 15px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:#FFD700;
+    color:black;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:85%;
+    margin:40px auto;
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:12px;
+    backdrop-filter: blur(12px);
+}
+
+.section-title{
+    color:#FFD700;
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+/* ===== SEARCH ===== */
+.search-box{
+    text-align:right;
+    margin-bottom:15px;
+}
+
+.search-box input{
+    padding:10px;
+    width:250px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+}
+
+/* ===== LINK CARDS ===== */
+.link-item{
+    background:rgba(0,0,0,0.7);
+    padding:15px;
+    margin:12px 0;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.link-item:hover{
+    transform:scale(1.02);
+    box-shadow:0 0 15px rgba(255,215,0,0.6);
+}
+
+.link-item a{
+    color:#FFD700;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.delete-btn{
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    float:right;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* ===== ADD LINK BUTTON ===== */
+.add-link-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#FFD700;
+    color:black;
+    padding:16px 20px;
+    font-size:18px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,215,0,0.8);
+    font-weight:bold;
+}
+
+/* ===== POPUP ===== */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+}
+
+.popup-content{
+    background:#1a1a1a;
+    width:400px;
+    padding:30px;
+    margin:150px auto;
+    text-align:center;
+    border-radius:12px;
+}
+
+.popup input{
+    width:90%;
+    padding:10px;
+    margin-top:15px;
+    border-radius:5px;
+    border:none;
+}
+
+.popup button{
+    margin-top:15px;
+    padding:8px 15px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.save-btn{
+    background:#FFD700;
+    color:black;
+}
+
+.close-btn{
+    background:#ff4d4d;
+    color:white;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background:#000;
+    color:#aaa;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{ display:none; }
+.active{ display:block; }
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>POPULAR PHYSICS</h1>
+    <p>Professional Coaching for UG TRB | PG TRB | SET | Assistant Professor</p>
+</div>
+
+<div class="navbar">
+    <a onclick="showHome()">Home</a>
+    <a onclick="showPrevious()">Previous Papers</a>
+</div>
+
+<div class="container">
+
+<div id="homePage" class="page active">
+    <div class="section-title">Welcome</div>
+    <p>Prepare smartly with structured materials and previous year papers.</p>
+</div>
+
+<div id="previousPage" class="page">
+    <div class="section-title">Previous Year Question Paper</div>
+    <a onclick="showDownload()" style="cursor:pointer;color:#FFD700;">View Downloads</a>
+</div>
+
+<div id="downloadPage" class="page">
+    <div class="section-title">TRB Question Download</div>
+
+    <div class="search-box">
+        🔍 <input type="text" id="searchInput" placeholder="Search links..." onkeyup="searchLinks()">
+    </div>
+
+    <iframe src="https://drive.google.com/embeddedfolderview?id=1EeDt83KHw9YnDs9-BC1kvSbe6BPSs3Ub#list"
+            style="width:100%; height:400px; border-radius:10px;">
+    </iframe>
+
+    <h3 style="color:#FFD700;">Added Web Links</h3>
+    <div id="linkList"></div>
+
+    <br>
+    <a onclick="showPrevious()" style="cursor:pointer;color:#FFD700;">⬅ Back</a>
+</div>
+
+</div>
+
+<div class="add-link-btn" onclick="openPopup()">+ Add Link</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>Add Website Link</h3>
+        <input type="text" id="weblink" placeholder="Enter website URL">
+        <br>
+        <button onclick="saveLink()" class="save-btn">Save</button>
+        <button onclick="closePopup()" class="close-btn">Close</button>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 POPULAR PHYSICS | Designed for Excellence
+</div>
+
+<script>
+
+function hideAll(){
+    document.getElementById("homePage").classList.remove("active");
+    document.getElementById("previousPage").classList.remove("active");
+    document.getElementById("downloadPage").classList.remove("active");
+}
+
+function showHome(){ hideAll(); document.getElementById("homePage").classList.add("active"); }
+function showPrevious(){ hideAll(); document.getElementById("previousPage").classList.add("active"); }
+function showDownload(){ hideAll(); document.getElementById("downloadPage").classList.add("active"); displayLinks(); }
+
+function openPopup(){ document.getElementById("popup").style.display="block"; }
+function closePopup(){ document.getElementById("popup").style.display="none"; }
+
+function saveLink(){
+    let link=document.getElementById("weblink").value;
+    if(link){
+        let links=JSON.parse(localStorage.getItem("savedLinks"))||[];
+        links.push(link);
+        localStorage.setItem("savedLinks",JSON.stringify(links));
+        document.getElementById("weblink").value="";
+        closePopup();
+        displayLinks();
+    }
+}
+
+function displayLinks(){
+    let container=document.getElementById("linkList");
+    container.innerHTML="";
+    let storedLinks=JSON.parse(localStorage.getItem("savedLinks"))||[];
+
+    storedLinks.forEach(function(link,index){
+        let div=document.createElement("div");
+        div.className="link-item";
+
+        let a=document.createElement("a");
+        a.href=link;
+        a.target="_blank";
+        a.innerText=link;
+
+        let del=document.createElement("button");
+        del.innerText="Delete";
+        del.className="delete-btn";
+        del.onclick=function(){ deleteLink(index); };
+
+        div.appendChild(a);
+        div.appendChild(del);
+        container.appendChild(div);
+    });
+}
+
+function deleteLink(index){
+    let storedLinks=JSON.parse(localStorage.getItem("savedLinks"))||[];
+    storedLinks.splice(index,1);
+    localStorage.setItem("savedLinks",JSON.stringify(storedLinks));
+    displayLinks();
+}
+
+function searchLinks(){
+    let input=document.getElementById("searchInput").value.toLowerCase();
+    let items=document.getElementsByClassName("link-item");
+
+    for(let i=0;i<items.length;i++){
+        let text=items[i].innerText.toLowerCase();
+        items[i].style.display=text.includes(input)?"block":"none";
+    }
+}
+
+</script>
+
+</body>
+</html>
